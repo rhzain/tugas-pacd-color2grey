@@ -56,18 +56,6 @@ def main():
         ]
         st.header("Pengaturan Konversi")
         selected_method = st.selectbox("Pilih Metode Grayscale:", methods)
-
-        # Penjelasan metode
-        method_desc = {
-            "Luminance (0.299R + 0.587G + 0.114B)": "**Luminance**: Memperhitungkan sensitivitas mata manusia, di mana warna hijau terlihat lebih terang dibanding merah dan biru. Metode ini paling sering digunakan.",
-            "Average ((R+G+B)/3)": "**Average**: Menghitung rata-rata dari nilai Red, Green, dan Blue secara langsung tanpa pemberian bobot tertentu.",
-            "Lightness ((max(R,G,B) + min(R,G,B))/2)": "**Lightness**: Menjumlahkan warna paling dominan (maksimal) dan paling lemah (minimal) pada piksel tersebut, kemudian dibagi dua.",
-            "Value (max(R,G,B))": "**Value**: Hanya menggunakan nilai dari kanal warna yang paling kuat (maksimum) di antara Red, Green, dan Blue.",
-            "Red Channel Only": "**Red Channel**: Mengekstrak dan menampilkan nilai intensitas dari kanal Merah saja, sementara kanal Hijau dan Biru diabaikan.",
-            "Green Channel Only": "**Green Channel**: Mengekstrak dan menampilkan nilai intensitas dari kanal Hijau saja, sementara kanal Merah dan Biru diabaikan.",
-            "Blue Channel Only": "**Blue Channel**: Mengekstrak dan menampilkan nilai intensitas dari kanal Biru saja, sementara kanal Merah dan Hijau diabaikan."
-        }
-        st.info(method_desc[selected_method])
         
         # Konversi gambar di saat real-time, atau dengan tombol
         col1, col2 = st.columns(2)
